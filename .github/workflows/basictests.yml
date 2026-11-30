@@ -1,0 +1,19 @@
+name: Basic Tests
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  lab9-basic-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run and verify output
+        run: |
+          test "$(python3 validate-data.py 'Alice' '0831234567')" = "PASS MOFO!"
+          test "$(python3 validate-data.py 'Alice' '083123456789')" = "FAILLLLL!"
+          test "$(python3 validate-data.py 'Alexandra Elizabeth' '0831234567')" = "FAILLLLL!"
